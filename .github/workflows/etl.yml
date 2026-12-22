@@ -1,0 +1,9 @@
+name: etl
+on: [push, workflow_dispatch]
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python -m unittest -v
+      - run: python etl.py
